@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZeloraTech HR Agent Engine</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI Intern Technical Assessment</p>
+        <h1>ZeloraTech HR Agent Engine</h1>
+        <p class="subtitle">A Smart Multi-Agent System for Handling and Routing HR Requests Efficiently.</p>
+      </div>
+      <aside class="system-panel" aria-label="System status">
+        <div class="health-line" id="healthBox">Checking system status...</div>
+      </aside>
+    </header>
+
+    <main class="layout">
+      <section class="card request-card">
+        <div class="card-head">
+          <div>
+            <h2>Submit HR Request</h2>
+            <p>Type a User ID and HR request. The orchestrator will classify, route, and save the result.</p>
+          </div>
+        </div>
+
+        <label for="userId">User ID</label>
+        <input id="userId" placeholder="Sample: u001" autocomplete="off" />
+        <p class="hint">Example only: u001, u002, u003. Enter your own ID before submitting.</p>
+
+        <label for="message">Request Message</label>
+        <textarea id="message" rows="5" placeholder="Example: I need leave tomorrow"></textarea>
+
+        <div class="helper-box">
+          <strong>Sample messages for testing:</strong>
+          <span>I need leave tomorrow</span>
+          <span>Schedule a meeting with HR tomorrow at 10 AM</span>
+          <span>What is the company leave policy?</span>
+          <span>Can you do it?</span>
+        </div>
+
+        <button id="runBtn" class="primary">Run Orchestrator</button>
+      </section>
+
+      <section class="card result-card">
+        <h2>Latest Result</h2>
+        <div id="resultBox" class="empty">No request executed yet.</div>
+      </section>
+
+      <section class="card audit-card">
+        <div class="card-head compact">
+          <div>
+            <h2>Audit Logs</h2>
+            <p>Append-only request history saved in SQLite.</p>
+          </div>
+          <button id="refreshAuditBtn" class="secondary">Refresh</button>
+        </div>
+        <div id="auditList" class="list empty">No audit logs loaded yet.</div>
+      </section>
+
+      <section class="card memory-card">
+        <h2>User Memory</h2>
+        <p>Memory will show only after entering a User ID and clicking Load.</p>
+        <div class="memory-search">
+          <input id="memoryUserId" placeholder="Sample: u001" autocomplete="off" />
+          <button id="loadMemoryBtn" class="secondary">Load</button>
+          <button id="clearMemoryBtn" class="danger">Clear</button>
+        </div>
+        <div id="memoryBox" class="empty">Enter a User ID and click Load to view STM/LTM memory.</div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">ZeloraTech Pvt Ltd © 2026</footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
